@@ -1,8 +1,9 @@
-
    # Home     
+
 
 ## Update Firmware
 
+### Clean up
 Delete appdata folders, they may be hidden.
 
 [](static/img/copy-of-avr-clean-up-and-install-1.png)
@@ -12,15 +13,17 @@ Make sure the hidden items box is checked in the view tab.
 
 My files are located here:
 
-C:.Users.broth.AppData.Local
+`C:.Users.broth.AppData.Local`
 
 Delete the Arduino15 folder.
 
-Now install the Arduino IDE. I am using the windows installed version 1.8.19, let the installer use default install locations. It should be C:.Program Files (x86).Arduino
+Now install the Arduino IDE. I am using the windows installed version 1.8.19, let the installer use default install locations. It should be `C:.Program Files (x86).Arduino`
 
 ![](static/img/copy-of-avr-clean-up-and-install-3.png)
 
 Open the Arduino IDE so it builds folders and we can go ahead and install the ISP programmer. Leave the blank sketch open for now.
+
+## Check programmer connection
 
 Open system device manager.
 
@@ -36,25 +39,31 @@ Plug in the Arduino UNO into the USB check device manager again:
 
 ![](static/img/copy-of-avr-clean-up-and-install-7.png)
 
-If you have an actual Arduino, it will call it out in the device manager. Note the com port.
+If you have an actual Arduino, it will call it out in the device manager. 
 
-If you have a clone, it might not know what the device is. In this screen shot, it know the device is a CH340 device and it had a driver for it. 
+> Note the com port
+
+If you have a clone, it might not know what the device is.  
+In the above screen shot, it knows the device is a CH340 device and it had a driver for it. 
 
 If you see a device, but it is unknown, you will need a CH340 driver. 
 
+### Installing Sparkfun drivers
 Links to driver:
 
 Driver page:
 
-<https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all>
+[How to Install CH340 Drivers](https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all) 
 
 Direct download:
 
-[https://cdn.sparkfun.com/assets/learn.tutorials/8/4/4/CH341SER.EXE?.gl=1.13829hw..ga.NjczNDUwMDY0LjE3MDM3ODI0OTk...ga.T369JS7J9N.MTcwMzc4MjQ5OS4xLjAuMTcwMzc4MjQ5OS42MC4wLjA](https://cdn.sparkfun.com/assets/learn_tutorials/8/4/4/CH341SER.EXE?_gl=1*13829hw*_ga*NjczNDUwMDY0LjE3MDM3ODI0OTk.*_ga_T369JS7J9N*MTcwMzc4MjQ5OS4xLjAuMTcwMzc4MjQ5OS42MC4wLjA).
+[Direct Download](https://cdn.sparkfun.com/assets/learn_tutorials/8/4/4/CH341SER.EXE?_gl=1*13829hw*_ga*NjczNDUwMDY0LjE3MDM3ODI0OTk.*_ga_T369JS7J9N*MTcwMzc4MjQ5OS4xLjAuMTcwMzc4MjQ5OS42MC4wLjA)
 
 ![](static/img/copy-of-avr-clean-up-and-install-8.png)
 
-After downloading the driver, leave your device plugged in USB and press__ install__. After install is successful, go back to device manager and make sure the status of the board has changed like the one in the screen shot above. You are now ready to use the device. Make sure to note the com port. 
+After downloading the driver, leave your device plugged in USB and press `INSTALL`. After the install is successful, go back to device manager and make sure the status of the board has changed like the one in the screen shot above. You are now ready to use the device. Make sure to note the com port. 
+
+## Setup ISP Programmer
 
 Back to the Arduino IDE, upload a blank sketch to your board to clear it out. Go to tools and make sure board says Arduino Uno, then in port make sure you are set to the same com port we saw in device manager.
 
@@ -80,13 +89,15 @@ This is what it looks like when the upload completes successfully.
 
 Now that the Arduino IDE is installed and your UNO is now a ISP programmer, we can close all the Arduino IDE windows. 
 
+### ENV Variables
+
 We need to install some path variables in windows so we can use AVRDUDE from command line easier. 
 
 You need to add these 2 paths, one for the EXE and one for the config file:
 
-C:.Program Files (x86).Arduino.hardware.tools.avr.bin
+`C:.Program Files (x86).Arduino.hardware.tools.avr.bin`
 
-C:.Program Files (x86).Arduino.hardware.tools.avr.etc
+`C:.Program Files (x86).Arduino.hardware.tools.avr.etc`
 
 In windows, go to control panel, system and security, then system
 
@@ -112,6 +123,8 @@ Press New and paste in the 2 variables from above, it should look like this:
 
 Press Ok and close the windows. 
 
+### Check setup
+
 Now open command prompt go to the Windows key and type cmd to search:
 
 ![](static/img/copy-of-avr-clean-up-and-install-19.png)
@@ -120,18 +133,19 @@ Click Command Prompt to open it.
 
 ![](static/img/copy-of-avr-clean-up-and-install-20.png)
 
-Type in __avrdude __and press enter, if you get this display of the help screen, everything is setup correctly. 
+Type in `avrdude` and press enter, if you get this display of the help screen, everything is setup correctly. 
 
-WIRING THE UNO TO THE CHAMELEON
+## WIRING THE UNO TO THE CHAMELEON
 
 ![](static/img/copy-of-avr-clean-up-and-install-21.jpeg)
 
 ![](static/img/copy-of-avr-clean-up-and-install-22.jpeg)
 
-3D Chameleon header pins
+#### 3D Chameleon header pins
 
 ![](static/img/copy-of-avr-clean-up-and-install-23.jpeg)
 
+ ### Test Connectivity
 Now with your UNO connected to USB and your Chameleon board connected to the ICSP pin run this command as a test. (Update your com port)
 
 avrdude -P com8 -b 19200 -c avrisp -p m328p -v
@@ -144,8 +158,11 @@ This is the full output of the command, you should see all the settings at the b
 
 ![](static/img/copy-of-avr-clean-up-and-install-26.png)
 
+## Flash Firmware
+
 Now that AVR is working as we expect it to, we need to flash the Chameleon firmware. 
 
+### Firmware Download
 Download Firmware from here: <https://www.3dchameleon.com/forum/getting-started/mk3-firmware-upgrade-instructions>
 
 Direct [link](60eeab_0ac45769fbd4485e9481d403cfe817ef.zip) here 
@@ -164,13 +181,16 @@ With the file on your Desktop, we will head back to command line.
 
 Change directory to the HEX file location, here mine is C:.Users.broth.OneDrive.Desktop&gt;
 
-Update the command for your user name:
+replace %USERNAME% in the command for your user name:
 
-cd C:.Users.__broth__.OneDrive.Desktop
+cd `C:.Users.%USERNAME%.OneDrive.Desktop`
 
+### Flash Command
 Now is the same folder as the .HEX file we can run the command to flash the firmware to the Chameleon board, remember to update your com port:
 
-avrdude -P com7 -b 19200 -c avrisp -p m328p -v -e -U flash:w:SelectorFirmwareMK3.1.hex:i
+
+`avrdude -P com7 -b 19200 -c avrisp -p m328p -v -e -U flash:w:SelectorFirmwareMK3.1.hex:i`
+
 
 ![](static/img/copy-of-avr-clean-up-and-install-30.png)
 
@@ -181,3 +201,4 @@ Once completed successfully, this is the full output you should see. Note the fu
 ![](static/img/copy-of-avr-clean-up-and-install-31.png)
 
 ![](static/img/copy-of-avr-clean-up-and-install-32.png)
+
